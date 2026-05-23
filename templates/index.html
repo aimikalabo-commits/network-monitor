@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Real-time network monitoring dashboard — ping, interfaces, port scanner, latency chart." />
+  <title>Network Monitor | Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-left">
+      <span class="logo">&#9688;</span>
+      <h1>Network Monitor</h1>
+    </div>
+    <div class="header-right">
+      <span class="meta">{{ hostname }}</span>
+      <span class="meta">{{ os }}</span>
+      <span class="meta" id="clock">{{ now }}</span>
+    </div>
+  </header>
+
+  <!-- ── Main layout ────────────────────────────────────── -->
+  <main class="layout">
+
+    <!-- ── Status cards row ───────────────────────────── -->
+    <section class="cards">
+
+      <div class="card">
+        <div class="card-icon up">&#9679;</div>
+        <div class="card-body">
+          <p class="card-label">Hosts Online</p>
+          <p class="card-value" id="hosts-up">—</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon down">&#9679;</div>
+        <div class="card-body">
+          <p class="card-label">Hosts Down</p>
+          <p class="card-value" id="hosts-down">—</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon neutral">&#9679;</div>
+        <div class="card-body">
+          <p class="card-label">Avg Latency</p>
+          <p class="card-value" id="avg-latency">— ms</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon neutral">&#9679;</div>
+        <div class="card-body">
+          <p class="card-label">Open Ports Found</p>
+          <p class="card-value" id="open-ports">—</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── Two-column content ─────────────────────────── -->
+    <section class="columns">
+
+      <!-- Ping panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Ping Monitor</h2>
+          <div class="panel-header-right">
+            <span class="last-updated" id="ping-updated"></span>
+            <span class="badge live">Live</span>
+          </div>
+        </div>
+        <div class="panel-body panel-body--table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Host</th>
+                <th>Status</th>
+                <th>Latency</th>
+                <th>Quality</th>
+              </tr>
+            </thead>
+            <tbody id="ping-tbody">
+              <tr><td><span class="skeleton" style="width:72px"></span></td><td><span class="skeleton" style="width:52px;height:20px;border-radius:20px"></span></td><td><span class="skeleton" style="width:44px"></span></td><td><span class="skeleton" style="width:62px"></span></td></tr>
+              <tr><td><span class="skeleton" style="width:56px"></span></td><td><span class="skeleton" style="width:52px;height:20px;border-radius:20px"></span></td><td><span class="skeleton" style="width:38px"></span></td><td><span class="skeleton" style="width:50px"></span></td></tr>
+              <tr><td><span class="skeleton" style="width:80px"></span></td><td><span class="skeleton" style="width:52px;height:20px;border-radius:20px"></span></td><td><span class="skeleton" style="width:48px"></span></td><td><span class="skeleton" style="width:68px"></span></td></tr>
+              <tr><td><span class="skeleton" style="width:64px"></span></td><td><span class="skeleton" style="width:52px;height:20px;border-radius:20px"></span></td><td><span class="skeleton" style="width:32px"></span></td><td><span class="skeleton" style="width:72px"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interfaces panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Network Interfaces</h2>
+          <span class="badge live">Live</span>
+        </div>
+        <div class="panel-body panel-body--table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Interface</th>
+                <th>IP / CIDR</th>
+                <th>MAC Address</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="iface-tbody">
+              <tr><td><span class="skeleton" style="width:36px"></span></td><td><span class="skeleton" style="width:118px"></span></td><td><span class="skeleton" style="width:132px"></span></td><td><span class="skeleton" style="width:28px;height:20px;border-radius:20px"></span></td></tr>
+              <tr><td><span class="skeleton" style="width:28px"></span></td><td><span class="skeleton" style="width:96px"></span></td><td><span class="skeleton" style="width:132px"></span></td><td><span class="skeleton" style="width:28px;height:20px;border-radius:20px"></span></td></tr>
+              <tr><td><span class="skeleton" style="width:44px"></span></td><td><span class="skeleton" style="width:24px"></span></td><td><span class="skeleton" style="width:18px"></span></td><td><span class="skeleton" style="width:28px;height:20px;border-radius:20px"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── Latency history chart ─────────────────────────── -->
+    <section class="panel full-width">
+      <div class="panel-header">
+        <h2>Latency History</h2>
+        <div class="panel-header-right">
+          <span class="last-updated">Updates every 10 s &mdash; last 20 readings</span>
+          <span class="badge live">Live</span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="chart-wrapper">
+          <canvas id="latency-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Port scanner panel ────────────────────────────── -->
+    <section class="panel full-width">
+      <div class="panel-header">
+        <h2>Port Scanner</h2>
+        <span class="badge badge-ready" id="scan-badge">Ready</span>
+      </div>
+      <div class="panel-body">
+
+        <form class="scan-form" id="scan-form">
+          <input
+            type="text"
+            id="scan-host"
+            class="scan-input"
+            placeholder="Host to scan — e.g. localhost or 192.168.1.1"
+            value="localhost"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" class="scan-btn" id="scan-btn">Scan</button>
+        </form>
+
+        <!-- Results — hidden until a scan completes -->
+        <div id="scan-results" class="hidden">
+          <p class="scan-meta" id="scan-meta"></p>
+          <table class="data-table scan-table">
+            <thead>
+              <tr>
+                <th>Port</th>
+                <th>Service</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="scan-tbody"></tbody>
+          </table>
+        </div>
+
+        <p class="scan-error hidden" id="scan-error"></p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Chart.js served locally — no external requests needed -->
+  <script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

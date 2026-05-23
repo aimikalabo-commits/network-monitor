@@ -1,0 +1,412 @@
+/* ── Reset & base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0f1117;
+  --surface:   #1a1d27;
+  --border:    #2a2d3e;
+  --text:      #e2e8f0;
+  --muted:     #64748b;
+  --accent:    #6366f1;
+  --up:        #22c55e;
+  --down:      #ef4444;
+  --neutral:   #f59e0b;
+  --radius:    10px;
+  --font:      'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+code {
+  background: var(--border);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ── Layout ───────────────────────────────────────────────── */
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Status cards ─────────────────────────────────────────── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: border-color 0.2s;
+}
+
+.card:hover { border-color: var(--accent); }
+
+.card-icon {
+  font-size: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-icon.up      { background: rgba(34,197,94,0.12);  color: var(--up); }
+.card-icon.down    { background: rgba(239,68,68,0.12);  color: var(--down); }
+.card-icon.neutral { background: rgba(245,158,11,0.12); color: var(--neutral); }
+
+.card-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.card-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── Two-column section ───────────────────────────────────── */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .columns { grid-template-columns: 1fr; }
+}
+
+/* ── Panel ────────────────────────────────────────────────── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.panel.full-width { width: 100%; }
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge.coming-soon {
+  background: rgba(99,102,241,0.15);
+  color: var(--accent);
+  border: 1px solid rgba(99,102,241,0.3);
+}
+
+.badge.live {
+  background: rgba(34,197,94,0.15);
+  color: var(--up);
+  border: 1px solid rgba(34,197,94,0.3);
+}
+
+.panel-body {
+  padding: 20px;
+}
+
+.panel-body.placeholder {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.panel-body.placeholder p + p {
+  margin-top: 8px;
+}
+
+/* ── Clock (live, updated by JS) ──────────────────────────── */
+#clock { font-variant-numeric: tabular-nums; }
+
+/* ── Panel header right-side group ───────────────────────── */
+.panel-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.last-updated {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ── Data table ───────────────────────────────────────────── */
+.panel-body--table { padding: 0; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table thead tr {
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--muted);
+}
+
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+.data-table tbody tr:hover { background: rgba(255,255,255,0.025); }
+
+.loading-cell {
+  text-align: center;
+  color: var(--muted);
+  padding: 28px !important;
+}
+
+/* ── Status badge (up / down) ────────────────────────────── */
+.status-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-up {
+  background: rgba(34,197,94,0.15);
+  color: var(--up);
+  border: 1px solid rgba(34,197,94,0.3);
+}
+
+.status-down {
+  background: rgba(239,68,68,0.15);
+  color: var(--down);
+  border: 1px solid rgba(239,68,68,0.3);
+}
+
+/* ── Latency quality colours ─────────────────────────────── */
+.quality-excellent { color: #22c55e; font-weight: 600; }
+.quality-good      { color: #86efac; }
+.quality-fair      { color: var(--neutral); }
+.quality-poor      { color: var(--down); }
+.quality-unknown   { color: var(--muted); }
+
+/* ── Skeleton loader ──────────────────────────────────────── */
+.skeleton {
+  display: inline-block;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--border)            25%,
+    rgba(255,255,255,0.06)   50%,
+    var(--border)            75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position:  200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Latency chart ────────────────────────────────────────── */
+.chart-wrapper {
+  position: relative;  /* required by Chart.js for responsive sizing */
+  height: 230px;
+}
+
+/* ── Utility ──────────────────────────────────────────────── */
+.hidden { display: none !important; }
+
+/* ── Port scanner form ────────────────────────────────────── */
+.scan-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.scan-input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 14px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.scan-input:focus { border-color: var(--accent); }
+
+.scan-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 22px;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.scan-btn:hover   { opacity: 0.85; }
+.scan-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── Scan results ─────────────────────────────────────────── */
+.scan-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.scan-error {
+  font-size: 13px;
+  color: var(--down);
+  margin-top: 10px;
+}
+
+/* Highlight open port rows with a subtle left border */
+.scan-table tr.row-open td:first-child {
+  border-left: 3px solid var(--up);
+  padding-left: 13px;
+}
+
+.scan-table tr.row-closed { opacity: 0.45; }
+
+/* ── Badge states ─────────────────────────────────────────── */
+.badge-ready {
+  background: rgba(100,116,139,0.15);
+  color: var(--muted);
+  border: 1px solid rgba(100,116,139,0.3);
+}
+
+.badge-scanning {
+  background: rgba(245,158,11,0.15);
+  color: var(--neutral);
+  border: 1px solid rgba(245,158,11,0.3);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.badge-error {
+  background: rgba(239,68,68,0.15);
+  color: var(--down);
+  border: 1px solid rgba(239,68,68,0.3);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Interface table ──────────────────────────────────────── */
+.iface-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Monospace font makes MAC addresses much easier to scan */
+.mac-addr {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.4px;
+}
